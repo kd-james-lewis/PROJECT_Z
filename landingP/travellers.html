@@ -7,7 +7,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="../ASSETS/CSS/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/mZEZxpoTp4HHQyT0k="
+          crossorigin=""/>
+    <link href="../CSS/style.css" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
@@ -18,35 +21,46 @@
                 <span class="brand-text">LugShare</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link" href="../index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
+                        <a class="nav-link active" href="about.html">About</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="how-it-works.html">How It Works</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="travellers.html">Find Travelers</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="login.html">Login</a>
+                        <a class="nav-link" href="travellers.html">Find Travelers</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">Contact</a>
                     </li>
+                    <li class="nav-item d-lg-none d-block">
+                        <a class="nav-link nav-cta-mobile" href="login.html">
+                            <i class="fas fa-arrow-right me-2"></i>Get Started
+                        </a>
+                    </li>
                 </ul>
-            </div>
+                <div class="d-none d-lg-block">
+                    <a class="navbar-cta" href="login.html">Get Started</a>
+                </div>
         </div>
     </nav>
 
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
     <!-- Hero Section -->
-    <section class="page-hero">
+    <section class="page-hero travelers-hero">
         <div class="container">
             <div class="row">
                 <div class="col-12 text-center">
@@ -65,7 +79,7 @@
                     <button class="btn btn-primary btn-lg me-3" data-bs-toggle="modal" data-bs-target="#postTripModal">
                         <i class="fas fa-plus me-2"></i>Post Your Trip
                     </button>
-                    <button class="btn btn-outline-primary btn-lg" onclick="scrollToSearch()">
+                    <button class="btn btn-outline-secondary btn-lg" onclick="scrollToSearch()">
                         <i class="fas fa-search me-2"></i>Browse Travelers
                     </button>
                 </div>
@@ -228,13 +242,19 @@
                         </div>
                         
                         <div class="traveler-footer">
-                            <button class="btn btn-outline-primary btn-sm me-2">
+                            <button class="btn btn-outline-secondary btn-sm me-2">
                                 <i class="fas fa-envelope"></i> Message
                             </button>
                             <button class="btn btn-primary btn-sm">
                                 <i class="fas fa-handshake"></i> Request Space
                             </button>
                         </div>
+                        <div class="map-container mt-3" style="height: 200px; border-radius: 0 0 12px 12px; overflow: hidden; display: none;">
+                            <div id="map-1" class="h-100"></div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary w-100 rounded-0 rounded-bottom" onclick="toggleMap('1')">
+                            <i class="fas fa-map-marked-alt me-2"></i>Show Route on Map
+                        </button>
                     </div>
                 </div>
 
@@ -243,13 +263,13 @@
                     <div class="traveler-card">
                         <div class="traveler-header">
                             <div class="traveler-avatar">
-                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face" alt="Sarah Johnson">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="John Smith">
                                 <div class="verification-badge premium">
                                     <i class="fas fa-crown"></i>
                                 </div>
                             </div>
                             <div class="traveler-info">
-                                <h5>Sarah Johnson</h5>
+                                <h5>John Smith</h5>
                                 <div class="rating">
                                     <i class="fas fa-star"></i>
                                     <i class="fas fa-star"></i>
@@ -292,13 +312,19 @@
                         </div>
                         
                         <div class="traveler-footer">
-                            <button class="btn btn-outline-primary btn-sm me-2">
+                            <button class="btn btn-outline-secondary btn-sm me-2">
                                 <i class="fas fa-envelope"></i> Message
                             </button>
                             <button class="btn btn-primary btn-sm">
                                 <i class="fas fa-handshake"></i> Request Space
                             </button>
                         </div>
+                        <div class="map-container mt-3" style="height: 200px; border-radius: 0 0 12px 12px; overflow: hidden; display: none;">
+                            <div id="map-2" class="h-100"></div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary w-100 rounded-0 rounded-bottom" onclick="toggleMap('2')">
+                            <i class="fas fa-map-marked-alt me-2"></i>Show Route on Map
+                        </button>
                     </div>
                 </div>
 
@@ -356,13 +382,19 @@
                         </div>
                         
                         <div class="traveler-footer">
-                            <button class="btn btn-outline-primary btn-sm me-2">
+                            <button class="btn btn-outline-secondary btn-sm me-2">
                                 <i class="fas fa-envelope"></i> Message
                             </button>
                             <button class="btn btn-primary btn-sm">
                                 <i class="fas fa-handshake"></i> Request Space
                             </button>
                         </div>
+                        <div class="map-container mt-3" style="height: 200px; border-radius: 0 0 12px 12px; overflow: hidden; display: none;">
+                            <div id="map-3" class="h-100"></div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary w-100 rounded-0 rounded-bottom" onclick="toggleMap('3')">
+                            <i class="fas fa-map-marked-alt me-2"></i>Show Route on Map
+                        </button>
                     </div>
                 </div>
 
@@ -371,7 +403,7 @@
 
             <!-- Load More Button -->
             <div class="text-center mt-4">
-                <button class="btn btn-outline-primary btn-lg" onclick="loadMoreTravelers()">
+                <button class="btn btn-outline-secondary btn-lg" onclick="loadMoreTravelers()">
                     Load More Travelers
                 </button>
             </div>
@@ -510,7 +542,11 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/travellers.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="../JS/main.js"></script>
+    <script src="/js/travellers.js"></script>
+    <script src="../js/main.js"></script>
 </body>
 </html>

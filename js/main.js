@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavbarEffects();
     initSmoothScrolling();
     initFormAnimations();
+    initBackToTop();
+    initNavbarToggle();
 });
 
 // Scroll-triggered animations
@@ -210,6 +212,77 @@ function initPageSpecific() {
         default:
             break;
     }
+}
+
+
+
+// Back to Top Button Functionality
+function initBackToTop() {
+    const backToTopButton = document.getElementById('backToTop');
+    
+    if (!backToTopButton) {
+        console.warn('Back to top button not found');
+        return;
+    }
+    
+    // Show/hide button based on scroll position
+    function toggleBackToTop() {
+        if (window.pageYOffset > 200) {
+            backToTopButton.classList.add('show');
+        } else {
+            backToTopButton.classList.remove('show');
+        }
+    }
+    
+    // Initial check
+    toggleBackToTop();
+    
+    // Listen for scroll events
+    window.addEventListener('scroll', toggleBackToTop);
+    
+    // Click handler
+    backToTopButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// Navbar toggle functionality
+function initNavbarToggle() {
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+    
+    if (!navbarToggler || !navbarCollapse) return;
+    
+    // Close navbar when clicking outside
+    document.addEventListener('click', function(event) {
+        const isClickInsideNav = navbarCollapse.contains(event.target) || navbarToggler.contains(event.target);
+        const isNavbarOpen = navbarCollapse.classList.contains('show');
+        
+        if (!isClickInsideNav && isNavbarOpen) {
+            // Trigger Bootstrap's collapse hide
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                toggle: false
+            });
+            bsCollapse.hide();
+        }
+    });
+    
+    // Close navbar when clicking on nav links (for mobile)
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navbarCollapse.classList.contains('show')) {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+        });
+    });
 }
 
 // Call page-specific initialization

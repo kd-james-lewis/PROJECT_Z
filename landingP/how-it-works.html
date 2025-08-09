@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="../ASSETS/CSS/style.css" rel="stylesheet">
+    <link href="../CSS/style.css" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
@@ -18,32 +18,46 @@
                 <span class="brand-text">LugShare</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link" href="../index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
+                        <a class="nav-link active" href="about.html">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="how-it-works.html">How It Works</a>
+                        <a class="nav-link" href="how-it-works.html">How It Works</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="login.html">Login</a>
+                        <a class="nav-link" href="travellers.html">Find Travelers</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">Contact</a>
                     </li>
+                    <li class="nav-item d-lg-none d-block">
+                        <a class="nav-link nav-cta-mobile" href="login.html">
+                            <i class="fas fa-arrow-right me-2"></i>Get Started
+                        </a>
+                    </li>
                 </ul>
-            </div>
+                <div class="d-none d-lg-block">
+                    <a class="navbar-cta" href="login.html">Get Started</a>
+                </div>
         </div>
     </nav>
 
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
     <!-- Hero Section -->
-    <section class="page-hero">
+    <section class="page-hero how-it-works-hero">
         <div class="container">
             <div class="row">
                 <div class="col-12 text-center">
@@ -296,6 +310,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="../js/main.js"></script>
 </body>
 </html>

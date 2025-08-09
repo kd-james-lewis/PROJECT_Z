@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="ASSETS/CSS/style.css" rel="stylesheet">
+    <link href="CSS/style.css" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
@@ -18,29 +18,43 @@
                 <span class="brand-text">LugShare</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link active" href="index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="COMPONENTS/about.html">About</a>
+                        <a class="nav-link" href="landingP/about.html">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="COMPONENTS/how-it-works.html.html">How It Works</a>
+                        <a class="nav-link" href="landingP/how-it-works.html">How It Works</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="COMPONENTS/login.html.html">Login</a>
+                        <a class="nav-link" href="landingP/travellers.html">Find Travelers</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="COMPONENTS/COMPONENTS/contact.html">Contact</a>
+                        <a class="nav-link" href="landingP/contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item d-lg-none d-block">
+                        <a class="nav-link nav-cta-mobile" href="landingP/login.html">
+                            <i class="fas fa-arrow-right me-2"></i>Get Started
+                        </a>
                     </li>
                 </ul>
-            </div>
+                <div class="d-none d-lg-block">
+                    <a class="navbar-cta" href="landingP/login.html">Get Started</a>
+                </div>
         </div>
     </nav>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
     <!-- Hero Section -->
     <section class="hero-section">
@@ -52,8 +66,8 @@
                         <h1 class="hero-title">Share Your Journey, <span class="text-primary">Share Your Space</span></h1>
                         <p class="hero-subtitle">Connect travelers with extra luggage space to people who need to send items across the world. Safe, affordable, and community-driven.</p>
                         <div class="hero-buttons">
-                            <a href="COMPONENTS/login.html.html" class="btn btn-primary btn-lg me-3">Get Started</a>
-                            <a href="COMPONENTS/how-it-works.html.html" class="btn btn-outline-primary btn-lg">Learn More</a>
+                            <a href="landingP/login.html.html" class="btn btn-primary btn-lg me-3">Get Started</a>
+                            <a href="landingP/how-it-works.html.html" class="btn btn-outline-primary btn-lg">Learn More</a>
                         </div>
                     </div>
                 </div>
@@ -121,6 +135,328 @@
         </div>
     </section>
 
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">What Our Community Says</h2>
+                    <p class="section-subtitle">Join thousands of satisfied users worldwide</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"LugShare saved me over $100 on shipping costs! The traveler was professional and my package arrived safely."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah M." class="rounded-circle">
+                            <div>
+                                <h6>Sarah M.</h6>
+                                <span>Frequent Sender</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"I travel frequently for work and LugShare helps me turn my extra luggage space into extra income."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="David K." class="rounded-circle">
+                            <div>
+                                <h6>David K.</h6>
+                                <span>Frequent Traveler</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Received my package from overseas faster and cheaper than any courier service. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amina B." class="rounded-circle">
+                            <div>
+                                <h6>Amina B.</h6>
+                                <span>Happy Receiver</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Routes Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Popular Shipping Routes</h2>
+                    <p class="section-subtitle">Frequently traveled routes with active community members</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="route-card">
+                        <div class="route-header">
+                            <i class="fas fa-plane-departure"></i>
+                            <h5>Douala to Paris</h5>
+                        </div>
+                        <div class="route-details">
+                            <p><i class="fas fa-calendar-alt me-2"></i> 15+ trips monthly</p>
+                            <p><i class="fas fa-box me-2"></i> Avg. $25 per kg</p>
+                            <p><i class="fas fa-clock me-2"></i> 1-2 days delivery</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary btn-sm">View Trips</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="route-card">
+                        <div class="route-header">
+                            <i class="fas fa-plane-departure"></i>
+                            <h5>Yaoundé to Brussels</h5>
+                        </div>
+                        <div class="route-details">
+                            <p><i class="fas fa-calendar-alt me-2"></i> 10+ trips monthly</p>
+                            <p><i class="fas fa-box me-2"></i> Avg. $28 per kg</p>
+                            <p><i class="fas fa-clock me-2"></i> 2-3 days delivery</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary btn-sm">View Trips</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="route-card">
+                        <div class="route-header">
+                            <i class="fas fa-plane-departure"></i>
+                            <h5>Buea to London</h5>
+                        </div>
+                        <div class="route-details">
+                            <p><i class="fas fa-calendar-alt me-2"></i> 8+ trips monthly</p>
+                            <p><i class="fas fa-box me-2"></i> Avg. $30 per kg</p>
+                            <p><i class="fas fa-clock me-2"></i> 1-2 days delivery</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary btn-sm">View Trips</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="route-card">
+                        <div class="route-header">
+                            <i class="fas fa-plane-departure"></i>
+                            <h5>Douala to New York</h5>
+                        </div>
+                        <div class="route-details">
+                            <p><i class="fas fa-calendar-alt me-2"></i> 5+ trips monthly</p>
+                            <p><i class="fas fa-box me-2"></i> Avg. $35 per kg</p>
+                            <p><i class="fas fa-clock me-2"></i> 3-5 days delivery</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary btn-sm">View Trips</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="#" class="btn btn-outline-primary">View All Routes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety & Security Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Secure Package Delivery" 
+                         class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <h2 class="section-title text-start">Your Safety is Our Priority</h2>
+                    <p class="mb-4">We've implemented multiple layers of security to ensure safe and reliable package delivery:</p>
+                    <div class="security-features">
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <h5>Verified Users</h5>
+                                <p>All travelers and senders go through a strict verification process.</p>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <h5>Secure Payments</h5>
+                                <p>Payments are held in escrow until delivery is confirmed.</p>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <h5>24/7 Support</h5>
+                                <p>Our support team is always available to assist you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Everything you need to know about LugShare</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    How does LugShare work?
+                                </button>
+                            </h3>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    LugShare connects travelers with extra luggage space to people who need to send items. Travelers earn money by carrying packages, while senders save on expensive shipping costs.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    Is it safe to send items with travelers?
+                                </button>
+                            </h3>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! All our travelers are verified, and we have multiple security measures in place, including ID verification, user reviews, and secure payment handling.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    How much can I earn as a traveler?
+                                </button>
+                            </h3>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Earnings vary based on the route, package size, and weight. On average, travelers earn $20-50 per kg of extra luggage space. Popular routes can be even more lucrative!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    What items are prohibited?
+                                </button>
+                            </h3>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We prohibit shipping of illegal items, weapons, drugs, hazardous materials, and anything that violates airline or customs regulations. All packages must comply with both origin and destination country laws.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Latest Travel Tips & News</h2>
+                    <p class="section-subtitle">Stay updated with our community stories and travel insights</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Travel Tips" 
+                                 class="img-fluid">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">August 5, 2025 • Travel Tips</div>
+                            <h4>10 Essential Items Every Traveler Should Have</h4>
+                            <p>Discover the must-have items that will make your travels smoother and more enjoyable, whether you're a frequent flyer or an occasional traveler.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Packing Tips" 
+                                 class="img-fluid">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">July 28, 2025 • Packing Guide</div>
+                            <h4>How to Pack Light Without Forgetting Anything</h4>
+                            <p>Learn the art of minimalist packing with our expert tips to maximize your luggage space while ensuring you have everything you need.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                                 alt="Travel Stories" 
+                                 class="img-fluid">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">July 15, 2025 • Community Stories</div>
+                            <h4>How LugShare Helped Reunite a Family</h4>
+                            <p>Read the heartwarming story of how our community helped deliver precious family heirlooms across continents.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="#" class="btn btn-outline-primary">View All Articles</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
@@ -128,7 +464,7 @@
                 <div class="col-12 text-center">
                     <h2 class="text-white mb-4">Ready to Start Sharing?</h2>
                     <p class="text-white mb-4">Join thousands of travelers and senders who trust LugShare for their luggage sharing needs.</p>
-                    <a href="COMPONENTS/login.html.html" class="btn btn-light btn-lg">Join LugShare Today</a>
+                    <a href="landingP/login.html.html" class="btn btn-light btn-lg">Join LugShare Today</a>
                 </div>
             </div>
         </div>
@@ -149,16 +485,16 @@
                     <h6 class="footer-title">Quick Links</h6>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="COMPONENTS/about.html">About</a></li>
-                        <li><a href="COMPONENTS/how-it-works.html.html">How It Works</a></li>
-                        <li><a href="COMPONENTS/contact.html">Contact</a></li>
+                        <li><a href="landingP/about.html">About</a></li>
+                        <li><a href="landingP/how-it-works.html.html">How It Works</a></li>
+                        <li><a href="landingP/contact.html">Contact</a></li>
                     </ul>
                 </div>
                 <div class="col-md-3">
                     <h6 class="footer-title">Legal</h6>
                     <ul class="footer-links">
-                        <li><a href="COMPONENTS/terms.html">Terms & Conditions</a></li>
-                        <li><a href="COMPONENTS/privacy.html">Privacy Policy</a></li>
+                        <li><a href="landingP/terms.html">Terms & Conditions</a></li>
+                        <li><a href="landingP/privacy.html">Privacy Policy</a></li>
                     </ul>
                     <div class="social-links mt-3">
                         <a href="#"><i class="fab fa-facebook"></i></a>
