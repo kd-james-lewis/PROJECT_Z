@@ -78,7 +78,7 @@
                 <div class="col-lg-8 mb-5">
                     <div class="form-container">
                         <h3 class="mb-4">Send us a Message</h3>
-                        <form id="contactForm">
+                        <form id="contactForm" onsubmit="sendToWhatsApp(event)">
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -310,6 +310,67 @@
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
             crossorigin=""></script>
     <script>
+        // Function to send form data to WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            try {
+                // Get form values
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const subject = document.getElementById('contactSubject').value.trim();
+                const category = document.getElementById('contactCategory').value;
+                const message = document.getElementById('contactMessage').value.trim();
+                
+                // Validate required fields
+                if (!name || !email || !subject || !message) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Format the message with proper line breaks and encoding
+                const whatsappMessage = `*New Contact Form Submission*%0A%0A` +
+                                     `*Name:* ${encodeURIComponent(name)}%0A` +
+                                     `*Email:* ${encodeURIComponent(email)}%0A` +
+                                     `*Subject:* ${encodeURIComponent(subject)}%0A` +
+                                     `*Category:* ${encodeURIComponent(category)}%0A` +
+                                     `*Message:*%0A${encodeURIComponent(message)}`;
+                
+                // Clean and format phone number (remove any non-numeric characters except +)
+                let phoneNumber = '+237674179413'.replace(/[^0-9+]/g, '');
+                
+                // If number starts with +, remove it for wa.me URL
+                if (phoneNumber.startsWith('+')) {
+                    phoneNumber = phoneNumber.substring(1);
+                }
+                
+                // Create the WhatsApp URL
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+                
+                // Open WhatsApp in a new tab
+                const newWindow = window.open(whatsappUrl, '_blank');
+                
+                // Check if the window was blocked by a popup blocker
+                if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                    // If popup was blocked, show instructions
+                    const confirmRedirect = confirm('Pop-up was blocked. Click OK to be redirected to WhatsApp.');
+                    if (confirmRedirect) {
+                        window.location.href = whatsappUrl;
+                    }
+                }
+                
+                // Show success message
+                alert('Please check your WhatsApp. The message is ready to send. Click send to complete your submission.');
+                
+                // Reset the form
+                event.target.reset();
+                
+            } catch (error) {
+                console.error('Error sending message:', error);
+                alert('An error occurred. Please try again or contact us directly at +237 674 179 413');
+            }
+        }
+        
         // Initialize map when document is ready
         document.addEventListener('DOMContentLoaded', function() {
             // Check if Leaflet is available
