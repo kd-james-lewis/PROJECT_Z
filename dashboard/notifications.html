@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collis Dashboard - Notifications</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="../CSS/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <a href="home.html" class="navbar-brand">
+                        <i class="fas fa-suitcase-rolling me-2"></i>
+                        <span class="brand-text">Collis</span>
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <h5 class="mb-0 text-dark">Notifications</h5>
+                    <div class="dropdown">
+                        <button class="btn btn-link p-0" type="button" data-bs-toggle="dropdown">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Profile" class="header-avatar">
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../index.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Notification Filters -->
+                    <div class="notification-filters mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="filter-tabs">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="trips">Trips</button>
+                                <button class="filter-btn" data-filter="messages">Messages</button>
+                                <button class="filter-btn" data-filter="payments">Payments</button>
+                                <button class="filter-btn" data-filter="reviews">Reviews</button>
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary" id="markAllRead">
+                                <i class="fas fa-check-double me-1"></i>Mark all read
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notifications List -->
+                    <div class="notifications-list">
+                        <!-- New Trip Request -->
+                        <div class="notification-item unread" data-type="trips">
+                            <div class="notification-icon trips">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">New Trip Request</h6>
+                                    <small class="notification-time">2 minutes ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    <strong>Emma Davis</strong> wants to book your Paris → London trip for March 20th. Package weight: 2.5kg
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-primary me-2">Accept</button>
+                                    <button class="btn btn-sm btn-outline-secondary">View Details</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-check me-2"></i>Mark as read</a></li>
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Received -->
+                        <div class="notification-item unread" data-type="payments">
+                            <div class="notification-icon payments">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">Payment Received</h6>
+                                    <small class="notification-time">15 minutes ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    You've received <strong>$180</strong> for your completed delivery to New York. Funds are now available in your wallet.
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-outline-primary">View Wallet</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-check me-2"></i>Mark as read</a></li>
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- New Message -->
+                        <div class="notification-item unread" data-type="messages">
+                            <div class="notification-icon messages">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">New Message</h6>
+                                    <small class="notification-time">1 hour ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    <strong>Sarah Wilson</strong> sent you a message: "Perfect! I'll be at the airport at 3 PM"
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-primary">Reply</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-check me-2"></i>Mark as read</a></li>
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- New Review -->
+                        <div class="notification-item" data-type="reviews">
+                            <div class="notification-icon reviews">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">New Review Received</h6>
+                                    <small class="notification-time">3 hours ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    <strong>Mike Johnson</strong> left you a 5-star review: "Excellent service! Package delivered safely and on time. Highly recommended!"
+                                </p>
+                                <div class="review-stars">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trip Reminder -->
+                        <div class="notification-item" data-type="trips">
+                            <div class="notification-icon trips">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">Trip Reminder</h6>
+                                    <small class="notification-time">6 hours ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    Your flight to Dubai departs in 24 hours. Don't forget to coordinate pickup with your customers.
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-outline-primary">View Trip</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Confirmation -->
+                        <div class="notification-item" data-type="trips">
+                            <div class="notification-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">Delivery Confirmed</h6>
+                                    <small class="notification-time">1 day ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    Package successfully delivered to <strong>Lisa Brown</strong> in Los Angeles. Customer has confirmed receipt.
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Update -->
+                        <div class="notification-item" data-type="system">
+                            <div class="notification-icon system">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">App Update Available</h6>
+                                    <small class="notification-time">2 days ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    Collis v2.1 is now available with improved messaging features and better trip tracking.
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-primary">Update Now</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trip Cancelled -->
+                        <div class="notification-item" data-type="trips">
+                            <div class="notification-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-header">
+                                    <h6 class="notification-title">Trip Cancelled</h6>
+                                    <small class="notification-time">3 days ago</small>
+                                </div>
+                                <p class="notification-message">
+                                    <strong>Alex Chen</strong> cancelled their booking for your Berlin → Amsterdam trip. Refund has been processed.
+                                </p>
+                                <div class="notification-actions">
+                                    <button class="btn btn-sm btn-outline-primary">View Refund</button>
+                                </div>
+                            </div>
+                            <div class="notification-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-trash me-2"></i>Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Load More -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" id="loadMore">
+                            <i class="fas fa-chevron-down me-1"></i>Load More Notifications
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="far fa-comment-dots"></i>
+            <span>Messages</span>
+            <span class="badge">3</span>
+        </a>
+        <a href="notifications.html" class="nav-item">
+            <i class="far fa-bell"></i>
+            <span>Notifications</span>
+            <span class="badge">7</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="far fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

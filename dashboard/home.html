@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollisWay Dashboard - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="../CSS/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Header -->
+    <header class="dashboard-header" id="mainHeader">
+        <div class="container-fluid">
+            <!-- Logo -->
+            <div class="text-center mb-3">
+                <a href="home.html">
+                    <img src="../ICONES/collislogo.png" alt="CollisWay Logo" class="dashboard-logo">
+                </a>
+            </div>
+            <!-- Controls Row -->
+            <div class="header-controls d-flex justify-content-between align-items-center">
+                <div class="user-profile-section">
+                    <div class="profile-avatar-container position-relative">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Your Profile" class="profile-avatar-main">
+                        <button class="add-trip-btn" data-bs-toggle="modal" data-bs-target="#postTripModal">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Easy Find Search Button -->
+                <div class="header-center">
+                    <button class="easy-find-btn" data-bs-toggle="modal" data-bs-target="#searchModal">
+                        <div class="easy-find-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="11" cy="11" r="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="easy-find-text">Easy Find</span>
+                    </button>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="dropdown">
+                        <button class="btn btn-link p-0" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v text-muted"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../index.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content search-modal">
+                <div class="modal-header border-0 pb-2">
+                    <h4 class="modal-title fw-bold text-dark" id="searchModalLabel">Find Your Perfect Travel Match</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4">
+                    <div class="filters-container">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-3">
+                                <div class="filter-group">
+                                    <input type="text" class="form-control filter-input" placeholder="From (City, Country)" id="filterFrom">
+                                    <i class="fas fa-plane-departure filter-icon"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="filter-group">
+                                    <input type="text" class="form-control filter-input" placeholder="To (City, Country)" id="filterTo">
+                                    <i class="fas fa-plane-arrival filter-icon"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="filter-group">
+                                    <input type="date" class="form-control filter-input" id="filterDate">
+                                    <i class="fas fa-calendar filter-icon"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="filter-group">
+                                    <select class="form-select filter-input" id="filterWeight">
+                                        <option value="">Any Weight</option>
+                                        <option value="1-5">1-5 kg</option>
+                                        <option value="5-10">5-10 kg</option>
+                                        <option value="10-20">10-20 kg</option>
+                                        <option value="20+">20+ kg</option>
+                                    </select>
+                                    <i class="fas fa-weight-hanging filter-icon"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary filter-btn w-100" onclick="applyFilters()">
+                                    <i class="fas fa-search me-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Options Toggle -->
+                        <div class="advanced-toggle mt-3">
+                            <button class="btn btn-link p-0 advanced-btn" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters">
+                                <i class="fas fa-sliders-h me-2"></i>Advanced Filters
+                                <i class="fas fa-chevron-down ms-1"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Advanced Filters Collapse -->
+                        <div class="collapse" id="advancedFilters">
+                            <div class="advanced-filters-content mt-3 p-3">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Price Range</label>
+                                        <select class="form-select">
+                                            <option value="">Any Price</option>
+                                            <option value="0-25">$0 - $25</option>
+                                            <option value="25-50">$25 - $50</option>
+                                            <option value="50-100">$50 - $100</option>
+                                            <option value="100+">$100+</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Rating</label>
+                                        <select class="form-select">
+                                            <option value="">Any Rating</option>
+                                            <option value="5">5 Stars</option>
+                                            <option value="4">4+ Stars</option>
+                                            <option value="3">3+ Stars</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Member Type</label>
+                                        <select class="form-select">
+                                            <option value="">All Members</option>
+                                            <option value="premium">Premium Only</option>
+                                            <option value="verified">Verified Only</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Item Type</label>
+                                        <select class="form-select">
+                                            <option value="">All Items</option>
+                                            <option value="documents">Documents</option>
+                                            <option value="electronics">Electronics</option>
+                                            <option value="clothing">Clothing</option>
+                                            <option value="gifts">Gifts</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <button class="btn btn-outline-secondary me-2" onclick="clearFilters()">
+                                            <i class="fas fa-times me-2"></i>Clear All
+                                        </button>
+                                        <button class="btn btn-primary" onclick="applyAdvancedFilters()">
+                                            <i class="fas fa-filter me-2"></i>Apply Filters
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container-fluid">
+            <!-- Travelers Section -->
+            <section>
+                <div class="single-column-layout">
+                    <!-- Traveler Card 1 -->
+                    <div class="trip-card">
+                        <div class="trip-header">
+                            <div class="traveler-info">
+                                <div class="traveler-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="John Smith">
+                                    <div class="verified-badge">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="traveler-details">
+                                    <h6 class="traveler-name">John Smith</h6>
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8 (24 reviews)</span>
+                                    </div>
+                                    <p class="member-status">Verified Traveler</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-route">
+                            <div class="route-from">
+                                <i class="fas fa-plane-departure"></i>
+                                <span>New York, USA</span>
+                            </div>
+                            <div class="route-to">
+                                <i class="fas fa-plane-arrival"></i>
+                                <span>London, UK</span>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Jan 15, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-weight-hanging"></i>
+                                    <span>15kg available</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$25 per kg</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-actions">
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-envelope"></i> Message
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-handshake"></i> Request Space
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Traveler Card 2 -->
+                    <div class="trip-card">
+                        <div class="trip-header">
+                            <div class="traveler-info">
+                                <div class="traveler-avatar">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Mike Chen">
+                                    <div class="verified-badge">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="traveler-details">
+                                    <h6 class="traveler-name">Mike Chen</h6>
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>4.2 (15 reviews)</span>
+                                    </div>
+                                    <p class="member-status">Member since 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-route">
+                            <div class="route-from">
+                                <i class="fas fa-plane-departure"></i>
+                                <span>Sydney, Australia</span>
+                            </div>
+                            <div class="route-to">
+                                <i class="fas fa-plane-arrival"></i>
+                                <span>Los Angeles, USA</span>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Jan 22, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-weight-hanging"></i>
+                                    <span>12kg available</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$40 per kg</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-actions">
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-envelope"></i> Message
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-handshake"></i> Request Space
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Traveler Card 3 -->
+                    <div class="trip-card">
+                        <div class="trip-header">
+                            <div class="traveler-info">
+                                <div class="traveler-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="John Smith">
+                                    <div class="premium-badge">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                </div>
+                                <div class="traveler-details">
+                                    <h6 class="traveler-name">Sarah Johnson</h6>
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>5.0 (28 reviews)</span>
+                                    </div>
+                                    <p class="member-status">Premium Member</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-route">
+                            <div class="route-from">
+                                <i class="fas fa-plane-departure"></i>
+                                <span>London, UK</span>
+                            </div>
+                            <div class="route-to">
+                                <i class="fas fa-plane-arrival"></i>
+                                <span>New York, USA</span>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Feb 5, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-weight-hanging"></i>
+                                    <span>20kg available</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$30 per kg</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-actions">
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-envelope"></i> Message
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-handshake"></i> Request Space
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Traveler Card 4 -->
+                    <div class="trip-card">
+                        <div class="trip-header">
+                            <div class="traveler-info">
+                                <div class="traveler-avatar">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Emma Wilson">
+                                    <div class="verified-badge">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="traveler-details">
+                                    <h6 class="traveler-name">Emma Wilson</h6>
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9 (42 reviews)</span>
+                                    </div>
+                                    <p class="member-status">Top Rated Traveler</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-route">
+                            <div class="route-from">
+                                <i class="fas fa-plane-departure"></i>
+                                <span>Paris, France</span>
+                            </div>
+                            <div class="route-to">
+                                <i class="fas fa-plane-arrival"></i>
+                                <span>Tokyo, Japan</span>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Feb 12, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-weight-hanging"></i>
+                                    <span>8kg available</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$50 per kg</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trip-actions">
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-envelope"></i> Message
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-handshake"></i> Request Space
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="home.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="far fa-comment-dots"></i>
+                    <span>Messages</span>
+                    <span class="badge">3</span>
+                </a>
+                <a href="notifications.html" class="nav-item">
+                    <i class="far fa-bell"></i>
+                    <span>Notifications</span>
+                    <span class="badge">7</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="far fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <!-- Create Post Modal -->
+            <div class="modal fade" id="createPostModal" tabindex="-1" aria-labelledby="createPostModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="createPostModalLabel">Share Your Trip Experience</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="mb-3">
+                                    <textarea class="form-control" rows="4" placeholder="Share your travel experience..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Add Photos</label>
+                                    <input type="file" class="form-control" multiple accept="image/*">
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">From</label>
+                                            <input type="text" class="form-control" placeholder="Origin city">
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">To</label>
+                                            <input type="text" class="form-control" placeholder="Destination city">
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary">Share Trip</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Trip Modal -->
+            <div class="modal fade" id="postTripModal" tabindex="-1" aria-labelledby="postTripModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content post-trip-modal">
+                        <div class="modal-header border-0 pb-0">
+                            <h4 class="modal-title fw-bold text-dark" id="postTripModalLabel">Post Your Trip</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body px-4">
+                            <form id="postTripForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control trip-input" placeholder="From (City, Country)" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control trip-input" placeholder="To (City, Country)" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <input type="date" class="form-control trip-input" placeholder="Travel Date" required>
+                                        <label class="trip-label">Travel Date</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="time" class="form-control trip-input" placeholder="Departure Time (Optional)">
+                                        <label class="trip-label">Departure Time (Optional)</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control trip-input" placeholder="Available Weight (kg)" min="1" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control trip-input" placeholder="Price per kg ($)" min="1" step="0.01" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <textarea class="form-control trip-input" rows="4" placeholder="Additional Information (Optional)"></textarea>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <select class="form-select trip-input" multiple>
+                                        <option value="documents">Documents Only</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="clothing">Clothing & Accessories</option>
+                                        <option value="gifts">Gifts & Souvenirs</option>
+                                        <option value="books">Books & Magazines</option>
+                                        <option value="no-liquids">No Liquids</option>
+                                        <option value="no-fragile">No Fragile Items</option>
+                                    </select>
+                                    <label class="trip-label">Item Preferences</label>
+                                </div>
+                                
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="flexibleDates">
+                                    <label class="form-check-label" for="flexibleDates">
+                                        I have flexible travel dates (±3 days)
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer border-0 pt-0">
+                            <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary px-4" onclick="submitTrip()">Post Trip</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="js/dashboard.js"></script>
+        </body>
+        </html>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
