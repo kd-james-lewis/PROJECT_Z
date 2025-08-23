@@ -43,6 +43,22 @@ body {
     justify-content: space-between;
 }
 
+/* Navbar Logo */
+.navbar-logo {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-brand:hover .navbar-logo {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
 .navbar-collapse {
     flex-basis: auto;
     flex-grow: 0;
